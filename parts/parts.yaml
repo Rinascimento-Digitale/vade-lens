@@ -156,13 +156,29 @@ parts:
     size: [4.5, 4.0, 0.3]
     status: unverified
     url: ""
-  nitinol_bridge:
-    function: Superelastic pince-nez nasal spring arch (0.42 N gentle clamp on silicone nose pads)
-    manufacturer: stock NiTi ribbon
-    mpn: NiTi ribbon 1.2 x 0.35 x 26 mm (Af < 15 C)
-    package: Ribbon
-    size: [26.0, 1.2, 0.35]
-    status: unverified
+  elgiloy_torsion_spring:
+    function: Helical torsion coil springs for Morpheus finger-piece nasal pinch levers (2x, 0.48-0.50 N clamp)
+    manufacturer: stock Elgiloy / 316L spring wire
+    mpn: Torsion coil Ø2.6 x 1.3 mm (0.28 mm wire)
+    package: Helical torsion coil
+    size: [2.6, 2.6, 1.3]
+    status: secondary
+    url: ""
+  photochromic_lens:
+    function: Spin-coated photochromic 1.4 mm rimless polycarbonate lenses (86% VLT clear indoors -> 18% VLT dark outdoors; halves full-sun HUD power)
+    manufacturer: Optical polycarbonate + photochromic spirooxazine hard-coat
+    mpn: Rimless panto 43.5 x 33.0 x 1.4 mm photochromic (AR + oleophobic)
+    package: Rimless optical slab (2x, right lens carries waveguide output grating)
+    size: [43.5, 33.0, 1.4]
+    status: secondary
+    url: ""
+  rx_clip_magnets:
+    function: Rear-bridge NdFeB N52 micro-magnets (2x Ø1.6 x 0.8 mm) accepting optional clip-in prescription Rx inner lens insert
+    manufacturer: stock NdFeB N52 NiCuNi
+    mpn: Disc magnet Ø1.6 x 0.8 mm
+    package: Press-fit disc in rear titanium saddle bar
+    size: [1.6, 1.6, 0.8]
+    status: verified
     url: ""
 
 cells:

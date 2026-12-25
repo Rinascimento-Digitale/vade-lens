@@ -1,6 +1,9 @@
-.PHONY: all test fit cad drawings power board viewer schematic kicad clean
+.PHONY: all test fit cad proto drawings power board viewer schematic kicad clean
 
-all: schematic board test fit drawings power cad viewer
+all: schematic board test fit drawings power cad proto viewer
+
+proto:
+	uv run python tools/prototype_kit.py
 
 board:
 	uv run python -m electrical.gen.board

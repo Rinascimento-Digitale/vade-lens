@@ -116,7 +116,8 @@ def _make_morpheus_spring_clip(env):
             Pos(side * 50.4, 1.6, 0.0)
             * fillet(Box(2.8, 3.6, 2.4).edges(), 0.75)
         )
-        parts.extend([lug, screw_boss, flex_spine, pivot_pin, spring_coil, paddle, pad_arm, gecko_pad, cord_anchor])
+        rx_boss = Pos(side * 4.2, 3.9, -0.55) * Cylinder(0.95, 1.1)
+        parts.extend([lug, screw_boss, flex_spine, pivot_pin, spring_coil, paddle, pad_arm, gecko_pad, cord_anchor, rx_boss])
 
     clip = parts[0]
     for p in parts[1:]:

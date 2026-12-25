@@ -37,11 +37,12 @@ compute (`vade-hub`):
 | Feature | Envelope A (`hud`) | Envelope B (`vision`) |
 | --- | --- | --- |
 | Micro-HUD | `JBD013VGA-G` 640×480 monochrome green | Same |
+| Rimless optics & Rx | Photochromic `1.4 mm` (`86% → 18% VLT`) + magnetic `Rx` inner clip mount | Same |
 | Camera | Unpopulated (`DNP`), closed smooth brow pod | `Himax HM0360-MWA` VGA SPI sensor |
 | Hardware privacy LED | Unpopulated (`DNP`) | `SML-P11UT` (`Vf=1.8 V`) hard-wired across `VCAM_SW` (`3.0–4.2 V` on `LSOUT1`) |
 | Cell | `GRP300620` (32 mAh) | `GRP320622` (38 mAh) |
 | Thickness | 7.4 mm | 7.8 mm |
-| Estimated mass | ~10.3 g | ~11.7 g |
+| Estimated mass | ~10.1 g | ~11.5 g |
 | Vade Hub compatibility | Same `106 × 39.5 × 8.6 mm` slot & 3-pad `GND-VBUS-GND` | Same |
 
 ## Hardware-enforced camera privacy (Envelope B)

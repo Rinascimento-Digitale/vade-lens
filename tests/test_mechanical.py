@@ -30,3 +30,24 @@ def test_both_variants_fit_inside_vade_hub_charging_slot():
         assert bb.Y <= HUB_SLOT_MM[1] - 0.5
         assert bb.Z <= HUB_SLOT_MM[2] - 0.5
 
+
+def test_calibrated_morpheus_prototype_kit_matches_target_masses():
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, str(root / "tools" / "prototype_kit.py")], check=True)
+    kit = root / "mechanical" / "out" / "proto-kit"
+    for fn in (
+        "proto-morpheus-clipon-pod-L.stl",
+        "proto-morpheus-clipon-pod-R-hud.stl",
+        "proto-morpheus-clipon-pod-R-vision.stl",
+        "proto-nasion-keystone-clip.stl",
+    ):
+        assert (kit / fn).stat().st_size > 1000
+    man = json.loads((kit / "calibration-manifest.json").read_text())
+    assert abs(man["variant_A_hud"]["assembled_total_g"] - man["variant_A_hud"]["target_g"]) <= 1.0
+    assert abs(man["variant_B_vision"]["assembled_total_g"] - man["variant_B_vision"]["target_g"]) <= 1.0
+

@@ -43,9 +43,13 @@ def draw_front(key: str) -> str:
         f'<text x="18" y="23" font-family="sans-serif" font-size="13" font-weight="bold">'
         f'Vade lens — Envelope {key} ({env.variant.upper()}, {env.overall_width}×{env.overall_height}×{env.overall_thickness} mm, ~{rep["mass"]["total_g_estimate"]} g)</text>',
 
-        # 100% Rimless panto-oval lenses (thin beveled glass outline, zero outer frame)
-        f'<ellipse cx="{cx - lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="#e0f2fe" fill-opacity="0.42" stroke="#64748b" stroke-width="1.3"/>',
-        f'<ellipse cx="{cx + lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="#e0f2fe" fill-opacity="0.42" stroke="#64748b" stroke-width="1.3"/>',
+        # 100% Rimless photochromic panto-oval lenses (86% VLT clear indoors -> 18% VLT dark slate outdoors)
+        f'<defs><linearGradient id="photochromic" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="#475569" stop-opacity="0.34"/>'
+        f'<stop offset="55%" stop-color="#94a3b8" stop-opacity="0.22"/>'
+        f'<stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.38"/></linearGradient></defs>',
+        f'<ellipse cx="{cx - lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="url(#photochromic)" stroke="#475569" stroke-width="1.3"/>',
+        f'<ellipse cx="{cx + lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="url(#photochromic)" stroke="#475569" stroke-width="1.3"/>',
         # Flush outer-edge NdFeB N52 magnetic micro-anchors for detachable Ombraz-style flat nape sport cord
         f'<rect x="{cx - lens_dx - lens_rx - 2.5:.1f}" y="{cy - 14:.1f}" width="7.5" height="14" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>',
         f'<circle cx="{cx - lens_dx - lens_rx + 1.2:.1f}" cy="{cy - 7:.1f}" r="1.9" fill="#dab87e"/>',
@@ -91,8 +95,8 @@ def draw_front(key: str) -> str:
 
         f'<text x="{cx:.1f}" y="{h - 28}" text-anchor="middle" font-family="sans-serif" font-size="10.0" fill="#334155">'
         f'3-point keystone + Morpheus torsion clip (dry {rep["mass"]["slip_safety_factor"]}×, 4.5g wet-sweat {rep["mass"]["wet_45g_shock_safety_factor"]}×) · Outer magnetic nape-cord lugs</text>',
-        f'<text x="{cx:.1f}" y="{h - 11}" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">'
-        f'Rimless panto lenses · 3× GND-VBUS-GND rear pads dock flat in Vade Hub (106 × 39.5 × 8.6 mm bay)</text>',
+        f'<text x="{cx:.1f}" y="{h - 11}" text-anchor="middle" font-family="sans-serif" font-size="9.8" fill="#64748b">'
+        f'Photochromic rimless lenses (86→18% VLT) + magnetic Rx insert mount · 3× GND-VBUS-GND pads dock flat in Vade Hub</text>',
         '</svg>',
     ]
     return "\n".join(svg)
