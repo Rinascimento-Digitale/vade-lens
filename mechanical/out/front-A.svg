@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="270" viewBox="0 0 560 270">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="18" y="24" font-family="sans-serif" font-size="13" font-weight="bold">Vade lens — Envelope A (HUD, 104.0×37.5×7.4 mm, ~10.8 g)</text>
+<ellipse cx="141.8" cy="145.0" rx="98.9" ry="75.9" fill="#e0f2fe" fill-opacity="0.45" stroke="#1e293b" stroke-width="2.2"/>
+<ellipse cx="418.2" cy="145.0" rx="98.9" ry="75.9" fill="#e0f2fe" fill-opacity="0.45" stroke="#1e293b" stroke-width="2.2"/>
+<rect x="384.2" y="127.0" width="68" height="32" rx="4" fill="#bbf7d0" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="418.2" y="147.0" text-anchor="middle" font-family="monospace" font-size="9" fill="#15803d">640×480 HUD</text>
+<path d="M 246.0 123.0 Q 280.0 97.0 314.0 123.0" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+<path d="M 246.0 123.0 Q 280.0 97.0 314.0 123.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+<path d="M 250.0 133.0 Q 256.0 153.0 246.0 169.0" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+<path d="M 310.0 133.0 Q 304.0 153.0 314.0 169.0" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+<rect x="77.4" y="48.9" width="128.8" height="36.8" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="141.8" y="70.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#f8fafc">Cell 32mAh + nPM1304</text>
+<rect x="353.8" y="48.9" width="128.8" height="36.8" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+<text x="418.2" y="70.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#f8fafc">nRF5340 + JBD013</text>
+
+<text x="280.0" y="242" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#334155">NiTi nasal spring (0.42 N clamp, slip safety 5.15×) · L/R balance: 5.02 g / 5.78 g</text>
+<text x="280.0" y="259" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">3× GND-VBUS-GND rear pads dock flat in Vade Hub (106 × 39.5 × 8.6 mm bay)</text>
+</svg>

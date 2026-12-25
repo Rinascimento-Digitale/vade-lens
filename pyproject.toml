@@ -1,0 +1,17 @@
+[project]
+name = "vade-lens"
+version = "0.1.0"
+description = "Hardware design of Vade lens (Vide): nose-clip pince-nez micro-HUD eyewear (HUD-only and HUD+camera variants), schematic generator, mechanical fit model"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "build123d>=0.9",
+    "pyyaml>=6",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["mechanical", "electrical", "."]

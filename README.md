@@ -1,0 +1,39 @@
+# Vade lens (`Vide`): pince-nez micro-HUD eyewear
+
+Hardware design of **Vade lens** (*Vide*): ultra-light temple-less nose-clip (*pince-nez*) smart
+eyewear that docks flat and recharges inside **`vade-hub`** alongside `manent-ring` and two
+`manent-clip` open-ear earbuds.
+
+Removing the temples turns the eyewear into a flat `104 × 38 × 7.4–7.8 mm` slab weighing under
+**15 g**, while offloading cellular connectivity, GPS, and AI compute to `vade-hub` in the pocket.
+
+Two variants share a single 6-layer rigid-flex PCB design:
+- **Envelope A (`hud`, adopted base, ~10.8 g):** monochrome green `640×480` micro-LED waveguide
+  HUD (`JBD013VGA-G`) + auto-brightness sensor (`VEML6030`). Zero camera.
+- **Envelope B (`vision`, ~12.2 g):** adds an ultra-low-power SPI CMOS sensor (`Himax HM0360-MWA`)
+  for on-demand visual queries, with a **front-facing privacy LED hard-wired directly across the
+  `VCAM` power rail** (`nPM1304 LSOUT1`) so firmware cannot power the sensor silently.
+
+Nothing here has been built or measured on a bench yet. This is a first engineering design on
+paper, checked by parametric scripts.
+
+| What | Where |
+| --- | --- |
+| Design document: requirements, optics, nose retention, two variants | [docs/design.md](docs/design.md) |
+| Space, mass, balance & nose-slip safety factor | [docs/space-budget.md](docs/space-budget.md) |
+| Power & runtime budget | [docs/power-budget.md](docs/power-budget.md) |
+| Open engineering questions before prototyping | [docs/open-questions.md](docs/open-questions.md) |
+| Public off-the-shelf BOM & cells | [parts/parts.yaml](parts/parts.yaml) |
+| Circuit as data (both variants A & B) | [electrical/gen/design.py](electrical/gen/design.py) |
+| Interactive 3D preview (switching Variant A / Variant B) | [view.html](view.html) |
+
+## Build
+
+```
+make all        # schematic, electrical lint, floorplan, pytest, fit, drawings, STEP + STLs, view.html
+make test       # pytest suite
+```
+
+## Licences
+
+Hardware under CERN-OHL-S v2 (`LICENSE`), documents under CC BY-SA 4.0 (`LICENSE-docs`).

@@ -1,0 +1,171 @@
+{
+  "adopted": "A",
+  "envelopes": {
+    "A": {
+      "envelope": "A",
+      "variant": "hud",
+      "has_camera": false,
+      "ok": true,
+      "problems": [],
+      "overall_mm": [
+        104.0,
+        37.5,
+        7.4
+      ],
+      "hub_slot_margins_mm": [
+        2.0,
+        2.0,
+        1.2
+      ],
+      "cell": {
+        "mpn": "GRP300620",
+        "size": [
+          20.0,
+          5.8,
+          2.9
+        ],
+        "capacity_mah": 32,
+        "xy_spare": [
+          6.6,
+          0.8
+        ]
+      },
+      "left_pod_stack": {
+        "layers": {
+          "rear_wall": 0.7,
+          "cell_pad": 0.15,
+          "cell_nominal": 2.9,
+          "cell_swell": 0.23,
+          "cell_to_board": 0.25,
+          "power_pcb": 0.5,
+          "tallest_component": 1.0,
+          "top_clearance": 0.2,
+          "front_wall": 0.7
+        },
+        "used": 6.63,
+        "spare": 0.77
+      },
+      "right_pod_stack": {
+        "pcb_bay_used": 3.15,
+        "optical_bay_used": 5.5,
+        "used": 5.5,
+        "spare": 1.9
+      },
+      "areas": {
+        "left": {
+          "board_mm2": 156.0,
+          "large_mm2": 42.3,
+          "free_mm2": 113.7,
+          "small_need_mm2": 13.7,
+          "share_of_free": 0.12
+        },
+        "right": {
+          "board_mm2": 156.0,
+          "large_mm2": 86.1,
+          "free_mm2": 69.9,
+          "small_need_mm2": 14.7,
+          "share_of_free": 0.21
+        }
+      },
+      "mass": {
+        "cell_g": 0.82,
+        "lenses_and_waveguide_g": 4.91,
+        "bridge_and_pads_g": 0.95,
+        "hud_engine_g": 0.85,
+        "camera_module_g": 0.0,
+        "pcb_and_ics_g": 1.17,
+        "frame_and_pods_g": 2.1,
+        "left_half_g": 5.02,
+        "right_half_g": 5.78,
+        "lr_imbalance_g": 0.76,
+        "total_g_estimate": 10.8,
+        "hold_force_n": 0.546,
+        "weight_n": 0.106,
+        "slip_safety_factor": 5.15
+      }
+    },
+    "B": {
+      "envelope": "B",
+      "variant": "vision",
+      "has_camera": true,
+      "ok": true,
+      "problems": [],
+      "overall_mm": [
+        104.0,
+        38.0,
+        7.8
+      ],
+      "hub_slot_margins_mm": [
+        2.0,
+        1.5,
+        0.8
+      ],
+      "cell": {
+        "mpn": "GRP320622",
+        "size": [
+          22.0,
+          6.0,
+          3.1
+        ],
+        "capacity_mah": 38,
+        "xy_spare": [
+          6.1,
+          0.8
+        ]
+      },
+      "left_pod_stack": {
+        "layers": {
+          "rear_wall": 0.7,
+          "cell_pad": 0.15,
+          "cell_nominal": 3.1,
+          "cell_swell": 0.25,
+          "cell_to_board": 0.25,
+          "power_pcb": 0.5,
+          "tallest_component": 1.0,
+          "top_clearance": 0.2,
+          "front_wall": 0.7
+        },
+        "used": 6.85,
+        "spare": 0.95
+      },
+      "right_pod_stack": {
+        "pcb_bay_used": 3.15,
+        "optical_bay_used": 5.9,
+        "used": 5.9,
+        "spare": 1.9
+      },
+      "areas": {
+        "left": {
+          "board_mm2": 170.5,
+          "large_mm2": 42.3,
+          "free_mm2": 128.2,
+          "small_need_mm2": 13.7,
+          "share_of_free": 0.11
+        },
+        "right": {
+          "board_mm2": 188.8,
+          "large_mm2": 117.9,
+          "free_mm2": 70.9,
+          "small_need_mm2": 18.9,
+          "share_of_free": 0.27
+        }
+      },
+      "mass": {
+        "cell_g": 0.96,
+        "lenses_and_waveguide_g": 4.91,
+        "bridge_and_pads_g": 0.95,
+        "hud_engine_g": 0.85,
+        "camera_module_g": 0.95,
+        "pcb_and_ics_g": 1.27,
+        "frame_and_pods_g": 2.27,
+        "left_half_g": 5.27,
+        "right_half_g": 6.89,
+        "lr_imbalance_g": 1.62,
+        "total_g_estimate": 12.16,
+        "hold_force_n": 0.598,
+        "weight_n": 0.119,
+        "slip_safety_factor": 5.01
+      }
+    }
+  }
+}

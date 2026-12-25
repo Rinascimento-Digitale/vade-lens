@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "lens") (type "KiCad") (uri "${KIPRJMOD}/lens.pretty") (options "") (descr "Project footprints"))
+)

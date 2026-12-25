@@ -1,0 +1,192 @@
+# Single source for part bodies, BOM fields, and cell options for Vade lens (pince-nez).
+# Two variants share the same mechanical nose-bridge, left power pod, and 3-contact charging interface:
+#   - Envelope A (hud):     monochrome micro-HUD only (~10.8 g, zero camera)
+#   - Envelope B (vision):  monochrome micro-HUD + HM0360 ultra-low-power SPI camera + hardware-wired privacy LED (~12.2 g)
+# size: [length, width, height above the board], millimetres.
+parts:
+  soc:
+    function: Dual-core Bluetooth 5.4 LE SoC (HUD rendering, ALS, optional SPI camera capture)
+    manufacturer: Nordic Semiconductor
+    mpn: nRF5340-CLAA
+    package: WLCSP-95, 4.4 x 4.0 mm, 0.35 mm pitch
+    size: [4.4, 4.0, 0.55]
+    status: secondary
+    url: https://www.nordicsemi.com/Products/nRF5340
+  pmic:
+    function: Charger (4-100 mA), 1.8 V buck, two load switches (LS1=VCAM_SW, LS2=VHUD), ship mode
+    manufacturer: Nordic Semiconductor
+    mpn: nPM1304-CAAA
+    package: WLCSP-35, 3.08 x 2.38 mm
+    size: [3.08, 2.38, 0.46]
+    status: secondary
+    url: https://docs.nordicsemi.com/r/bundle/ps_npm1304/page/product_overview.html
+  ldo_cam:
+    function: 2.8 V low-dropout regulator feeding HM0360 AVDD from VCAM_SW (Envelope B only)
+    manufacturer: Toshiba
+    mpn: TCR2EF28,LM(CT
+    package: SDFN4, 0.8 x 0.8 x 0.38 mm
+    size: [0.8, 0.8, 0.38]
+    status: verified
+    url: https://toshiba.semicon-storage.com/
+  hud_panel:
+    function: 0.13-inch VGA (640x480) monochrome green micro-LED display (QSPI, ~15 mW typical)
+    manufacturer: Jade Bird Display (JBD)
+    mpn: JBD013VGA-G
+    package: Micro-display die/FPC module + micro-collimator, 5.5 x 4.5 x 3.2 mm
+    size: [5.5, 4.5, 3.2]
+    status: secondary
+    url: https://www.jb-display.com/
+  camera:
+    function: VGA (640x480) ultra-low-power CMOS image sensor with 1/4/8-bit SPI/CPI output (Envelope B only)
+    manufacturer: Himax Imaging
+    mpn: HM0360-MWA
+    package: CSP-30 + micro-lens barrel, 5.2 x 5.2 x 3.6 mm
+    size: [5.2, 5.2, 3.6]
+    status: secondary
+    url: https://www.himax.com.tw/products/cmos-image-sensor/always-on-vision-sensors/hm0360/
+  als:
+    function: High-accuracy I2C ambient light sensor (auto-dims micro-HUD indoors/outdoors)
+    manufacturer: Vishay
+    mpn: VEML6030X01
+    package: OPLGA-6, 2.0 x 2.0 x 0.85 mm
+    size: [2.0, 2.0, 0.85]
+    status: verified
+    url: https://www.vishay.com/ppg?84366
+  button:
+    function: Tactile switch on right brow pod (dismiss HUD / snapshot on Envelope B / wake)
+    manufacturer: Panasonic
+    mpn: EVPBB2A9B000
+    package: SMD 2.6 x 1.6 mm, IP67
+    size: [2.6, 1.6, 0.53]
+    status: secondary
+    url: https://na.industrial.panasonic.com/products/switches-encoders-interface-devices/switches/series/79137
+  led_status:
+    function: Wearer-side subtle status & charging indicator
+    manufacturer: Rohm
+    mpn: SML-P11VT
+    package: "0402"
+    size: [1.0, 0.6, 0.2]
+    status: verified
+    url: https://fscdn.rohm.com/en/products/databook/datasheet/opto/led/chip_mono/sml-p11-e.pdf
+  led_privacy:
+    function: Front-facing amber-red indicator (Vf=1.8V @ 1mA) hard-wired across VCAM_SW (3.0-4.2V, Envelope B only)
+    manufacturer: Rohm
+    mpn: SML-P11UT
+    package: "0402"
+    size: [1.0, 0.6, 0.2]
+    status: verified
+    url: https://fscdn.rohm.com/en/products/databook/datasheet/opto/led/chip_mono/sml-p11-e.pdf
+  xtal32m:
+    function: 32 MHz crystal (HFCLK for BLE radio and SPI display/camera clock)
+    manufacturer: Kyocera
+    mpn: CX2016DB32000D0FLJCC
+    package: "2016"
+    size: [2.0, 1.6, 0.5]
+    status: secondary
+    url: ""
+  xtal32k:
+    function: 32.768 kHz crystal (low-power BLE sleep timing)
+    manufacturer: TXC
+    mpn: 9HT11-32.768KDZC-T
+    package: "2012"
+    size: [2.0, 1.2, 0.6]
+    status: secondary
+    url: ""
+  inductor_buck:
+    function: PMIC buck inductor, 2.2 uH
+    manufacturer: TDK
+    mpn: VLS201610HBX-2R2M-1
+    package: "0806 (2016 metric)"
+    size: [2.0, 1.6, 1.0]
+    status: secondary
+    url: https://product.tdk.com/system/files/dam/technicalsupport/tvcl/pdf/inductor_smd_com_power_vls201610hbx-1_ecm.pdf
+  inductor_soc:
+    function: SoC internal DC/DC inductor, 10 uH
+    manufacturer: Murata
+    mpn: LQM18PN100MFR
+    package: "0603"
+    size: [1.6, 0.8, 0.8]
+    status: unverified
+    url: ""
+  protector:
+    function: Cell protection IC (overcharge, overdischarge, overcurrent)
+    manufacturer: ABLIC
+    mpn: S-82A1A
+    package: DFN-6, 1.4 x 1.4 mm
+    size: [1.4, 1.4, 0.5]
+    status: secondary
+    url: https://www.ablic.com/en/doc/datasheet/battery_protection/S82A1A_E.pdf
+  antenna:
+    function: 2.4 GHz chip antenna
+    manufacturer: Yageo
+    mpn: ANT1608LL14R2400A
+    package: "1608 chip antenna"
+    size: [1.6, 0.8, 0.4]
+    status: secondary
+    url: https://www.lcsc.com/product-detail/C723550.html
+  nfet:
+    function: Small N-channel MOSFET (protection FETs)
+    manufacturer: Nexperia
+    mpn: PMZB290UNE2
+    package: DFN1006B-3 (SOT883B)
+    size: [1.0, 0.6, 0.4]
+    status: secondary
+    url: https://www.nexperia.com/pip/PMZB290UNE2
+  tvs:
+    function: 5.5 V unidirectional ESD/reverse-polarity TVS on VBUS pads
+    manufacturer: Nexperia
+    mpn: PESD5V0S1UL
+    package: "0201 / SOD882"
+    size: [1.0, 0.6, 0.48]
+    status: secondary
+    url: ""
+  ntc:
+    function: 10 kOhm NTC thermistor on cell (charging temperature safety)
+    manufacturer: Murata
+    mpn: NCP03XH103F05RL
+    package: "0201"
+    size: [0.6, 0.3, 0.3]
+    status: secondary
+    url: ""
+  keeper:
+    function: Soft magnetic steel plate under bridge charging contacts for Vade Hub alignment
+    manufacturer: stock 430 stainless / low-carbon steel
+    mpn: Steel keeper 4.5 x 4.0 x 0.3 mm
+    package: Custom stamped sheet
+    size: [4.5, 4.0, 0.3]
+    status: unverified
+    url: ""
+  nitinol_bridge:
+    function: Superelastic pince-nez nasal spring arch (0.42 N gentle clamp on silicone nose pads)
+    manufacturer: stock NiTi ribbon
+    mpn: NiTi ribbon 1.2 x 0.35 x 26 mm (Af < 15 C)
+    package: Ribbon
+    size: [26.0, 1.2, 0.35]
+    status: unverified
+    url: ""
+
+cells:
+  grp300620:
+    manufacturer: Grepow
+    mpn: GRP300620
+    size: [20.0, 5.8, 2.9]
+    length: 20.0
+    width: 5.8
+    height: 2.9
+    capacity_mah: 32
+    mass_g: 0.82
+    swell: 0.08
+    status: secondary
+    url: https://www.grepow.com/
+  grp320622:
+    manufacturer: Grepow
+    mpn: GRP320622
+    size: [22.0, 6.0, 3.1]
+    length: 22.0
+    width: 6.0
+    height: 3.1
+    capacity_mah: 38
+    mass_g: 0.96
+    swell: 0.08
+    status: secondary
+    url: https://www.grepow.com/
