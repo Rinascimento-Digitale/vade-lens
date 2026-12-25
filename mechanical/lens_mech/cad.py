@@ -48,7 +48,9 @@ def _make_pod(l: float, w: float, t: float):
 
 
 def _make_morpheus_spring_clip(env):
-    """Rigid saddle bar + lens screw lugs + twin vertical torsion-spring pinch levers + parallel vertical silicone pads."""
+    """3-point anatomical keystone + Morpheus torsion-spring pinch clip:
+    rigid Ti saddle bar + soft upper nasion keystone cushion + lens screw lugs +
+    twin vertical torsion-spring pinch levers + 12-deg undercut hydrophilic micro-cup pads."""
     piv_x = env.pivot_span / 2  # 7.4 mm
 
     # 1. Rigid sculpted central saddle bridge bar (spans between left & right lens anchor lugs)
@@ -63,7 +65,10 @@ def _make_morpheus_spring_clip(env):
     arch_plane = Plane(origin=arch_path @ 0, z_dir=arch_path % 0)
     saddle_bar = sweep(arch_plane * Ellipse(1.25, env.bridge_arch_t / 2), path=arch_path)
 
-    parts = [saddle_bar]
+    # Point 1 of 3-point keystone: soft contoured upper nasion saddle cushion nestled under central arch
+    nasion_cushion = Pos(0.0, 3.0, 0.45) * fillet(Box(6.8, 2.2, 3.0).edges(), 0.85)
+
+    parts = [saddle_bar, nasion_cushion]
     for side in (-1, +1):
         # 2. Rimless lens U-anchor lug + through-lens screw/acorn boss at (side * 11.4, 2.2)
         lug = Pos(side * 10.6, 2.3, 0.2) * fillet(Box(4.0, 2.6, 3.0).edges(), 0.5)
@@ -83,13 +88,11 @@ def _make_morpheus_spring_clip(env):
         spring_coil = Pos(side * piv_x, 4.6, 1.0) * Rot(90, 0, 0) * Cylinder(1.45, 1.3)
 
         # 4. Pivoting pinch-lever rocker arm:
-        #    - Outer thumb-pinch paddle wing angled at 14 deg outward over inner lens corner
         paddle = (
             Pos(side * (piv_x + 3.4), 4.0, 1.85)
             * Rot(0, -side * 12, side * 14)
             * fillet(Box(7.2, 2.1, 1.15).edges(), 0.4)
         )
-        #    - Inner pad-carrier arm curving down behind saddle bar to hold vertical silicone pad
         arm_pts = [
             (side * piv_x, 2.4, 0.8),
             (side * (piv_x - 1.6), -0.4, 0.0),
@@ -99,14 +102,21 @@ def _make_morpheus_spring_clip(env):
         arm_plane = Plane(origin=arm_path @ 0, z_dir=arm_path % 0)
         pad_arm = sweep(arm_plane * Ellipse(0.65, 0.75), path=arm_path)
 
-        # 5. Parallel vertical translucent medical-silicone nose grip pad (resting gap = 7.6 mm)
+        # 5. Points 2 & 3 of 3-point keystone: 12-deg posterior-undercut hydrophilic micro-cup Megol/TPE jaw
         pad_x = side * (env.pad_gap_closed / 2 + 0.85)
-        silicone_pad = (
-            Pos(pad_x, -3.4, -0.35)
-            * Rot(0, 0, -side * 4)
-            * fillet(Box(1.7, 9.2, 4.0).edges(), 0.75)
+        gecko_pad = (
+            Pos(pad_x, -3.4, -0.45)
+            * Rot(0, side * 12, -side * 5)
+            * fillet(Box(1.8, 9.4, 4.2).edges(), 0.75)
         )
-        parts.extend([lug, screw_boss, flex_spine, pivot_pin, spring_coil, paddle, pad_arm, silicone_pad])
+
+        # 6. Flush outer-lens titanium NdFeB N52 magnetic micro-anchor for Ombraz-style flat nape sport cord
+        #    Positioned at x = side * 50.6 mm (strictly inside overall_width = 104.0 mm -> +-52.0 mm!)
+        cord_anchor = (
+            Pos(side * 50.4, 1.6, 0.0)
+            * fillet(Box(2.8, 3.6, 2.4).edges(), 0.75)
+        )
+        parts.extend([lug, screw_boss, flex_spine, pivot_pin, spring_coil, paddle, pad_arm, gecko_pad, cord_anchor])
 
     clip = parts[0]
     for p in parts[1:]:

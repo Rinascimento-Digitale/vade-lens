@@ -4,16 +4,18 @@ Hardware design of **Vade lens** (*Vide*): ultra-light temple-less nose-clip (*p
 eyewear that docks flat and recharges inside **`vade-hub`** alongside `manent-ring` and two
 `manent-clip` open-ear earbuds.
 
-Removing the temples and adopting a **Morpheus-style rimless finger-piece torsion-spring pinch
-clip** (rigid titanium central bar housing a static, zero-bending 8-trace flex interconnect +
-twin vertical-pivot pinch levers with helical Elgiloy torsion springs and parallel vertical
-translucent Shore 30A silicone grip pads) turns the eyewear into a flat `104 × 37.5–38 × 7.4–7.8 mm`
-slab weighing **~10.4–11.8 g**, offloading cellular connectivity, GPS, and AI compute to `vade-hub`.
+Removing the temples and adopting a **3-point anatomical keystone + Morpheus-style rimless
+torsion-spring pinch clip** (rigid titanium central bar + soft upper *nasion* saddle cushion +
+twin vertical-pivot pinch levers with helical Elgiloy torsion springs and 12° posterior-undercut
+hydrophilic micro-cup *Megol/gecko* pads, plus **flush outer-lens magnetic micro-anchors** for a
+detachable armless *Ombraz*-style flat nape sport cord stowed in `vade-hub`'s lid) turns the
+eyewear into a flat `104 × 37.5–38 × 7.4–7.8 mm` slab weighing **~10.3–11.7 g** that stays locked
+through **4.5g** sweaty head snaps and running impacts with zero temples.
 
 Two variants share a single 6-layer rigid-flex PCB design:
-- **Envelope A (`hud`, adopted base, ~10.4 g):** monochrome green `640×480` micro-LED waveguide
+- **Envelope A (`hud`, adopted base, ~10.3 g):** monochrome green `640×480` micro-LED waveguide
   HUD (`JBD013VGA-G`) + auto-brightness sensor (`VEML6030`). Zero camera.
-- **Envelope B (`vision`, ~11.8 g):** adds an ultra-low-power SPI CMOS sensor (`Himax HM0360-MWA`)
+- **Envelope B (`vision`, ~11.7 g):** adds an ultra-low-power SPI CMOS sensor (`Himax HM0360-MWA`)
   for on-demand visual queries, with a **front-facing privacy LED hard-wired directly across the
   `VCAM` power rail** (`nPM1304 LSOUT1`) so firmware cannot power the sensor silently.
 

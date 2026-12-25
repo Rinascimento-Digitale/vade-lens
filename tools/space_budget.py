@@ -34,7 +34,9 @@ def main():
             f"- **Right Compute/Optics Pod Z-stack:** `{e['right_pod_stack']['used']} mm` used (`+{e['right_pod_stack']['spare']} mm` spare).",
             f"- **Board packing:** Left `{e['areas']['left']['share_of_free']:.0%}` of free area; Right `{e['areas']['right']['share_of_free']:.0%}` of free area.",
             f"- **Total mass:** **~{e['mass']['total_g_estimate']} g** (Left `{e['mass']['left_half_g']} g` / Right `{e['mass']['right_half_g']} g`, imbalance `{e['mass']['lr_imbalance_g']} g`).",
-            f"- **Nose retention:** `{e['mass']['hold_force_n']} N` static friction vs `{e['mass']['weight_n']} N` gravity = **{e['mass']['slip_safety_factor']}× slip safety factor**.",
+            f"- **Nose & sport retention (temple-less):** `{e['mass']['hold_force_n']} N` dry (`{e['mass']['slip_safety_factor']}×` static 1g) / "
+            f"`{e['mass']['hold_force_wet_n']} N` sweat-wet (`{e['mass']['wet_45g_shock_safety_factor']}×` at **4.5g** head-whip/jogging bounce via 3-point nasion saddle + 12° undercut hydrophilic micro-cup pads), "
+            f"plus `> {e['mass']['nape_cord_retention_n']} N` sprint/trail lock with detachable magnetic Ombraz-style flat nape cord.",
             "",
         ]
     out = ROOT / "docs" / "space-budget.md"

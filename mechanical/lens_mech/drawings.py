@@ -46,6 +46,11 @@ def draw_front(key: str) -> str:
         # 100% Rimless panto-oval lenses (thin beveled glass outline, zero outer frame)
         f'<ellipse cx="{cx - lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="#e0f2fe" fill-opacity="0.42" stroke="#64748b" stroke-width="1.3"/>',
         f'<ellipse cx="{cx + lens_dx:.1f}" cy="{cy:.1f}" rx="{lens_rx:.1f}" ry="{lens_ry:.1f}" fill="#e0f2fe" fill-opacity="0.42" stroke="#64748b" stroke-width="1.3"/>',
+        # Flush outer-edge NdFeB N52 magnetic micro-anchors for detachable Ombraz-style flat nape sport cord
+        f'<rect x="{cx - lens_dx - lens_rx - 2.5:.1f}" y="{cy - 14:.1f}" width="7.5" height="14" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>',
+        f'<circle cx="{cx - lens_dx - lens_rx + 1.2:.1f}" cy="{cy - 7:.1f}" r="1.9" fill="#dab87e"/>',
+        f'<rect x="{cx + lens_dx + lens_rx - 5.0:.1f}" y="{cy - 14:.1f}" width="7.5" height="14" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.2"/>',
+        f'<circle cx="{cx + lens_dx + lens_rx - 1.2:.1f}" cy="{cy - 7:.1f}" r="1.9" fill="#dab87e"/>',
 
         # Hairline inner-nasal static flex spine routing 8-net bus from bridge lugs up to brow pods
         f'<path d="M {cx - 10.2 * s:.1f} {cy - 16:.1f} Q {cx - 10.8 * s:.1f} {cy - 42:.1f} {cx - 14.5 * s:.1f} {pod_y + l_pod_h:.1f}" fill="none" stroke="#475569" stroke-width="2.4"/>',
@@ -55,10 +60,12 @@ def draw_front(key: str) -> str:
         f'<rect x="{cx + lens_dx - 34:.1f}" y="{cy - 18:.1f}" width="68" height="32" rx="4" fill="#bbf7d0" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4,3"/>',
         f'<text x="{cx + lens_dx:.1f}" y="{cy + 2:.1f}" text-anchor="middle" font-family="monospace" font-size="9" fill="#15803d">640×480 HUD</text>',
 
-        # Morpheus Finger-Piece Torsion-Spring Nasal Clip Assembly:
-        # 1. Parallel vertical translucent silicone grip pads underneath bridge (7.6 mm resting gap)
-        f'<rect x="{cx - pad_dx - 4:.1f}" y="{cy - 4:.1f}" width="8" height="40" rx="4" fill="#cbd5e1" fill-opacity="0.72" stroke="#64748b" stroke-width="1.3"/>',
-        f'<rect x="{cx + pad_dx - 4:.1f}" y="{cy - 4:.1f}" width="8" height="40" rx="4" fill="#cbd5e1" fill-opacity="0.72" stroke="#64748b" stroke-width="1.3"/>',
+        # 3-Point Keystone + Morpheus Torsion-Spring Nasal Clip Assembly:
+        # Point 1: Soft upper nasion keystone saddle cushion under central arch (absorbs vertical running bounce)
+        f'<path d="M {cx - 15:.1f} {cy - 17:.1f} Q {cx:.1f} {cy - 24:.1f} {cx + 15:.1f} {cy - 17:.1f}" fill="none" stroke="#94a3b8" stroke-width="6.2" stroke-linecap="round"/>',
+        # Points 2 & 3: 12-deg undercut hydrophilic micro-cup Megol/gecko grip pads (7.6 mm resting gap)
+        f'<rect x="{cx - pad_dx - 4.2:.1f}" y="{cy - 4:.1f}" width="8.4" height="41" rx="4" fill="#cbd5e1" fill-opacity="0.82" stroke="#475569" stroke-width="1.4"/>',
+        f'<rect x="{cx + pad_dx - 4.2:.1f}" y="{cy - 4:.1f}" width="8.4" height="41" rx="4" fill="#cbd5e1" fill-opacity="0.82" stroke="#475569" stroke-width="1.4"/>',
         # Inner pad carrier arms from pivot barrels to vertical pads
         f'<path d="M {cx - piv_dx:.1f} {cy - 18:.1f} Q {cx - piv_dx + 6:.1f} {cy - 4:.1f} {cx - pad_dx:.1f} {cy + 8:.1f}" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>',
         f'<path d="M {cx + piv_dx:.1f} {cy - 18:.1f} Q {cx + piv_dx - 6:.1f} {cy - 4:.1f} {cx + pad_dx:.1f} {cy + 8:.1f}" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>',
@@ -82,8 +89,8 @@ def draw_front(key: str) -> str:
         f'<text x="{cx + pod_cx_off - (16 if env.has_camera else 0):.1f}" y="{pod_y + r_pod_h / 2 + 3.5:.1f}" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#f8fafc">nRF5340 + JBD013</text>',
         cam_svg,
 
-        f'<text x="{cx:.1f}" y="{h - 28}" text-anchor="middle" font-family="sans-serif" font-size="10.2" fill="#334155">'
-        f'Finger-piece torsion-spring pinch clip ({env.clamp_force_n} N, slip safety {rep["mass"]["slip_safety_factor"]}×, zero flex-PCB bending) · L/R: {rep["mass"]["left_half_g"]} g / {rep["mass"]["right_half_g"]} g</text>',
+        f'<text x="{cx:.1f}" y="{h - 28}" text-anchor="middle" font-family="sans-serif" font-size="10.0" fill="#334155">'
+        f'3-point keystone + Morpheus torsion clip (dry {rep["mass"]["slip_safety_factor"]}×, 4.5g wet-sweat {rep["mass"]["wet_45g_shock_safety_factor"]}×) · Outer magnetic nape-cord lugs</text>',
         f'<text x="{cx:.1f}" y="{h - 11}" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#64748b">'
         f'Rimless panto lenses · 3× GND-VBUS-GND rear pads dock flat in Vade Hub (106 × 39.5 × 8.6 mm bay)</text>',
         '</svg>',

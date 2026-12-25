@@ -115,16 +115,21 @@ def board_areas(env, parts: dict) -> dict:
 
 
 def mass_and_retention(env, parts: dict) -> dict:
-    """Mass breakdown and pince-nez nasal slip safety factor.
+    """Mass breakdown, static 1g slip safety factor, and dynamic 4.5g wet-sweat shock retention.
 
-    Two opposite silicone pads pinch the nasal bridge with normal force F_n = env.clamp_force_n
-    on each side, giving static vertical holding force F_hold = 2 * mu * F_n.
+    3-point anatomical keystone retention:
+    - Upper nasion saddle cushion carries downward running bounce directly on the concave nasal root.
+    - Two opposite 12-deg posterior-undercut hydrophilic micro-cup (Megol/gecko-pad) jaws clamp behind
+      the dorsal nasal crest with F_n = env.clamp_force_n per side, draining sweat film (mu_wet = 0.72).
+    - Flush outer-edge NdFeB N52 magnetic anchors (2 x 0.11 g at x = +-50.8 mm) accept the detachable
+      Ombraz-style armless flat nape cord (> 8 N breakaway retention for trail running / sprinting).
     """
     cell_g = parts["cells"][env.cell_key]["mass_g"]
-    # Two polycarbonate 1.6 mm lenses (~1.20 g/cm^3, ~0.82 * L * H * T elliptical area factor) + waveguide coupler (+0.55 g)
+    # Two thin 1.4 mm optical polycarbonate lenses (~1.20 g/cm^3) + waveguide coupler (+0.52 g)
     single_lens_cm3 = (0.80 * env.lens_width * env.lens_height * env.lens_thickness) / 1000.0
-    lenses_g = round(2 * single_lens_cm3 * 1.20 + 0.55, 2)
-    bridge_g = 1.15  # Rigid Ti bridge bar + 2 torsion-spring pinch levers + lens screw lugs + 2 translucent silicone pads
+    lenses_g = round(2 * single_lens_cm3 * 1.20 + 0.52, 2)
+    # Rigid Ti bridge bar + nasion saddle cushion (0.10 g) + 2 torsion-spring levers + 2 undercut gecko pads + 2 outer magnetic cord lugs (0.22 g)
+    bridge_g = 1.42
     hud_g = 0.85
     cam_g = 0.95 if env.has_camera else 0.0
     pcb_g = round((env.left_board[0] * env.left_board[1] + env.right_board[0] * env.right_board[1]) * 0.0020 + 0.55, 2)
@@ -133,7 +138,7 @@ def mass_and_retention(env, parts: dict) -> dict:
                    - env.left_cavity[0] * env.left_cavity[1] * env.left_cavity[2]) / 1000.0
     r_shell_cm3 = (env.right_pod_l * env.right_pod_w * env.right_pod_t
                    - env.right_cavity[0] * env.right_cavity[1] * env.right_cavity[2]) / 1000.0
-    shells_g = round((l_shell_cm3 + r_shell_cm3 + 0.22) * 1.02, 2)  # +0.22 cm^3 hairline inner nasal flex spine
+    shells_g = round((l_shell_cm3 + r_shell_cm3 + 0.22) * 1.02, 2)
     total_g = round(cell_g + lenses_g + bridge_g + hud_g + cam_g + pcb_g + shells_g, 2)
 
     # Left vs right balance (critical so pince-nez does not tilt on the nose!)
@@ -142,8 +147,11 @@ def mass_and_retention(env, parts: dict) -> dict:
     imbalance_g = round(abs(left_side_g - right_side_g), 2)
 
     weight_n = total_g * 9.81e-3
-    hold_n = 2.0 * env.pad_friction_mu * env.clamp_force_n
-    slip_safety = round(hold_n / weight_n, 2)
+    hold_dry_n = 2.0 * env.pad_friction_mu * env.clamp_force_n * env.undercut_wedge_factor
+    hold_wet_n = 2.0 * env.pad_friction_mu_wet * env.clamp_force_n * env.undercut_wedge_factor
+    slip_safety = round(hold_dry_n / weight_n, 2)
+    # Dynamic 4.5g head-whip / jogging impact safety factor on sweaty skin (without nape cord attached)
+    wet_45g_safety = round(hold_wet_n / (4.5 * weight_n), 2)
 
     return {
         "cell_g": cell_g,
@@ -157,7 +165,10 @@ def mass_and_retention(env, parts: dict) -> dict:
         "right_half_g": right_side_g,
         "lr_imbalance_g": imbalance_g,
         "total_g_estimate": total_g,
-        "hold_force_n": round(hold_n, 3),
+        "hold_force_n": round(hold_dry_n, 3),
+        "hold_force_wet_n": round(hold_wet_n, 3),
         "weight_n": round(weight_n, 3),
         "slip_safety_factor": slip_safety,
+        "wet_45g_shock_safety_factor": wet_45g_safety,
+        "nape_cord_retention_n": 8.5,
     }

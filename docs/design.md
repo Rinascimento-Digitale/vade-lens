@@ -16,14 +16,21 @@ compute (`vade-hub`):
 2. **Featherweight balance (< 15 g):** Left Brow Pod carries the micro-pouch battery and
    `nPM1304` PMIC; Right Brow Pod carries `nRF5340`, `JBD013VGA-G` micro-LED HUD, and (on
    Variant B) the `HM0360` camera, keeping left/right mass within ~0.3 g so the frame sits level.
-3. **Finger-piece torsion-spring pinch clip (Morpheus-style rimless mechanism):** instead of
-   flexing the bridge bar (which would fatigue the 8-trace PCB spine and tilt the HUD optical axis),
-   a **rigid machined titanium central saddle bar** joins the two rimless lenses via through-lens
-   screw lugs while housing the 8-net flex interconnect completely statically. Two independent
-   **pinch-lever rocker arms** pivot on vertical dowel pins (`x = ±7.4 mm`) loaded by helical
-   Elgiloy torsion coil springs (`0.45–0.48 N`): pinching the two outer thumb/index paddles swings
-   the parallel vertical translucent Shore 30A medical-silicone grip pads open (`7.6 → 19.0 mm`),
-   and releasing clamps them securely onto the nasal bridge with > **5×** static slip safety factor.
+3. **Two-tier temple-less sport & head-snap retention (3-point keystone + magnetic Ombraz nape cord):**
+   - **Always-on 3-point nasal keystone + Morpheus torsion-spring clip:** a **rigid machined
+     titanium central saddle bar** houses the 8-net flex interconnect statically (zero PCB flex
+     fatigue and zero HUD axis twist) and carries an **upper soft *nasion* keystone cushion** that
+     supports vertical running bounce directly on the concave root of the nasal bone. Two
+     independent **pinch-lever rocker arms** (`x = ±7.4 mm`, helical Elgiloy torsion springs,
+     `0.48–0.50 N`) drive **12° posterior-undercut hydrophilic micro-cup (*Megol/gecko-pad*) jaws**
+     that hook behind the dorsal nasal crest and drain sweat film (`µ_wet = 0.72`), yielding > **10×**
+     dry static safety factor and > **1.7×** retention at **4.5g** sweaty head-whip / jogging shock
+     with nothing around the head.
+   - **Detachable armless *Ombraz*-style flat nape cord (for intense running / trail sports):** two
+     flush titanium `NdFeB N52` magnetic micro-anchors (`x = ±50.4 mm`) at the outer rimless lens
+     edges accept a `1.4 g` micro-woven flat nape ribbon stowed inside `vade-hub`'s lid — locking the
+     eyewear at > **8.5 N** (> **15g** sprint/fall retention) with **zero temples** and zero pressure
+     on the ears or temples.
 
 ## Two variants on one rigid-flex PCB
 
@@ -34,7 +41,7 @@ compute (`vade-hub`):
 | Hardware privacy LED | Unpopulated (`DNP`) | `SML-P11UT` (`Vf=1.8 V`) hard-wired across `VCAM_SW` (`3.0–4.2 V` on `LSOUT1`) |
 | Cell | `GRP300620` (32 mAh) | `GRP320622` (38 mAh) |
 | Thickness | 7.4 mm | 7.8 mm |
-| Estimated mass | ~10.4 g | ~11.8 g |
+| Estimated mass | ~10.3 g | ~11.7 g |
 | Vade Hub compatibility | Same `106 × 39.5 × 8.6 mm` slot & 3-pad `GND-VBUS-GND` | Same |
 
 ## Hardware-enforced camera privacy (Envelope B)

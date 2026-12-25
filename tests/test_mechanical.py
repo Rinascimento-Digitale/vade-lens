@@ -13,7 +13,9 @@ def test_pince_nez_mass_and_balance_stay_comfortable_on_nose():
         e = envelope_report(key)
         assert e["mass"]["total_g_estimate"] <= MAX_PINCE_NEZ_MASS_G
         assert e["mass"]["lr_imbalance_g"] <= 1.8
-        assert e["mass"]["slip_safety_factor"] >= 3.0
+        assert e["mass"]["slip_safety_factor"] >= 5.0
+        # Must hold through 4.5g head-whip / jogging bounce on sweaty skin even without nape cord
+        assert e["mass"]["wet_45g_shock_safety_factor"] >= 1.5
 
 
 def test_both_variants_fit_inside_vade_hub_charging_slot():
