@@ -69,19 +69,19 @@
       },
       "mass": {
         "cell_g": 0.82,
-        "lenses_and_waveguide_g": 4.91,
-        "bridge_and_pads_g": 0.95,
+        "lenses_and_waveguide_g": 4.96,
+        "bridge_and_pads_g": 1.15,
         "hud_engine_g": 0.85,
         "camera_module_g": 0.0,
         "pcb_and_ics_g": 1.17,
-        "frame_and_pods_g": 2.1,
-        "left_half_g": 5.02,
-        "right_half_g": 5.78,
-        "lr_imbalance_g": 0.76,
-        "total_g_estimate": 10.8,
-        "hold_force_n": 0.546,
-        "weight_n": 0.106,
-        "slip_safety_factor": 5.15
+        "frame_and_pods_g": 1.46,
+        "left_half_g": 5.15,
+        "right_half_g": 5.26,
+        "lr_imbalance_g": 0.11,
+        "total_g_estimate": 10.41,
+        "hold_force_n": 0.585,
+        "weight_n": 0.102,
+        "slip_safety_factor": 5.73
       }
     },
     "B": {
@@ -152,19 +152,19 @@
       },
       "mass": {
         "cell_g": 0.96,
-        "lenses_and_waveguide_g": 4.91,
-        "bridge_and_pads_g": 0.95,
+        "lenses_and_waveguide_g": 4.96,
+        "bridge_and_pads_g": 1.15,
         "hud_engine_g": 0.85,
         "camera_module_g": 0.95,
         "pcb_and_ics_g": 1.27,
-        "frame_and_pods_g": 2.27,
-        "left_half_g": 5.27,
-        "right_half_g": 6.89,
-        "lr_imbalance_g": 1.62,
-        "total_g_estimate": 12.16,
-        "hold_force_n": 0.598,
-        "weight_n": 0.119,
-        "slip_safety_factor": 5.01
+        "frame_and_pods_g": 1.63,
+        "left_half_g": 5.39,
+        "right_half_g": 6.38,
+        "lr_imbalance_g": 0.99,
+        "total_g_estimate": 11.77,
+        "hold_force_n": 0.624,
+        "weight_n": 0.115,
+        "slip_safety_factor": 5.4
       }
     }
   }

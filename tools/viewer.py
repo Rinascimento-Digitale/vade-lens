@@ -107,7 +107,7 @@ th {{ font-size:11px; text-transform:uppercase; color:var(--cyan); }}
 <body>
 <main>
   <h1>Vade lens (Vide) — Pince-nez micro-HUD eyewear</h1>
-  <p class="sub">Temple-less superelastic Nitinol nasal spring · Two variants on one 6-layer rigid-flex PCB: <strong>A (HUD-only, ~{ea['mass']['total_g_estimate']} g)</strong> and <strong>B (HUD + HM0360 SPI camera + hardware-wired privacy LED, ~{eb['mass']['total_g_estimate']} g)</strong>.</p>
+  <p class="sub">Temple-less Morpheus-style rimless finger-piece torsion-spring pinch clip · Two variants on one 6-layer rigid-flex PCB: <strong>A (HUD-only, ~{ea['mass']['total_g_estimate']} g)</strong> and <strong>B (HUD + HM0360 SPI camera + hardware-wired privacy LED, ~{eb['mass']['total_g_estimate']} g)</strong>.</p>
   <div class="cards">
     <div class="card"><div class="k">Flat envelope</div><div class="v">104 × 38 × 7.4–7.8 mm</div><div class="d">Docks flat in Vade Hub upper bay</div></div>
     <div class="card"><div class="k">Mass on nose</div><div class="v">{ea['mass']['total_g_estimate']} g (A) · {eb['mass']['total_g_estimate']} g (B)</div><div class="d">Static slip safety {ea['mass']['slip_safety_factor']}× weight</div></div>

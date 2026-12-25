@@ -16,9 +16,14 @@ compute (`vade-hub`):
 2. **Featherweight balance (< 15 g):** Left Brow Pod carries the micro-pouch battery and
    `nPM1304` PMIC; Right Brow Pod carries `nRF5340`, `JBD013VGA-G` micro-LED HUD, and (on
    Variant B) the `HM0360` camera, keeping left/right mass within ~0.3 g so the frame sits level.
-3. **Gentle retention:** a `1.2 × 0.35 mm` superelastic Nitinol nasal arch applies ~0.42–0.46 N
-   to soft Shore 30A medical-silicone pads (`µ ≈ 0.65`), providing > **4×** static slip safety
-   margin without pinching.
+3. **Finger-piece torsion-spring pinch clip (Morpheus-style rimless mechanism):** instead of
+   flexing the bridge bar (which would fatigue the 8-trace PCB spine and tilt the HUD optical axis),
+   a **rigid machined titanium central saddle bar** joins the two rimless lenses via through-lens
+   screw lugs while housing the 8-net flex interconnect completely statically. Two independent
+   **pinch-lever rocker arms** pivot on vertical dowel pins (`x = ±7.4 mm`) loaded by helical
+   Elgiloy torsion coil springs (`0.45–0.48 N`): pinching the two outer thumb/index paddles swings
+   the parallel vertical translucent Shore 30A medical-silicone grip pads open (`7.6 → 19.0 mm`),
+   and releasing clamps them securely onto the nasal bridge with > **5×** static slip safety factor.
 
 ## Two variants on one rigid-flex PCB
 
@@ -29,7 +34,7 @@ compute (`vade-hub`):
 | Hardware privacy LED | Unpopulated (`DNP`) | `SML-P11UT` (`Vf=1.8 V`) hard-wired across `VCAM_SW` (`3.0–4.2 V` on `LSOUT1`) |
 | Cell | `GRP300620` (32 mAh) | `GRP320622` (38 mAh) |
 | Thickness | 7.4 mm | 7.8 mm |
-| Estimated mass | ~10.8 g | ~12.2 g |
+| Estimated mass | ~10.4 g | ~11.8 g |
 | Vade Hub compatibility | Same `106 × 39.5 × 8.6 mm` slot & 3-pad `GND-VBUS-GND` | Same |
 
 ## Hardware-enforced camera privacy (Envelope B)

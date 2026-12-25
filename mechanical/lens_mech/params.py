@@ -4,9 +4,11 @@ All dimensions in millimetres. Two variants are modelled:
 - A (hud, adopted):   Monochrome micro-HUD only, zero camera, ~12.4 g, 104.0 x 38.0 x 7.4 mm.
 - B (vision):         Monochrome micro-HUD + HM0360 SPI micro-camera + hardware-wired privacy LED, ~14.1 g, 104.0 x 38.0 x 7.8 mm.
 
-Both variants omit temples/stems entirely, clamping onto the nasal bridge via a superelastic
-Nitinol ribbon + medical-grade Shore 30A silicone nose pads, and both slide into the same
-106.0 x 39.5 x 8.6 mm flat charging slot inside Vade Hub.
+Both variants omit temples/stems entirely, clamping onto the nasal bridge via a Morpheus-style
+finger-piece torsion-spring pinch-clip bridge (rigid titanium central bar + twin vertical-pivot
+pinch levers with helical Elgiloy torsion springs + parallel vertical translucent Shore 30A
+medical-silicone grip pads), and both slide into the same 106.0 x 39.5 x 8.6 mm flat charging
+slot inside Vade Hub.
 """
 from dataclasses import dataclass
 
@@ -24,11 +26,12 @@ class Envelope:
     lens_width: float
     lens_height: float
     lens_thickness: float
-    # Nasal bridge & silicone pads
-    bridge_gap_top: float     # clear nasal opening at top of pads
-    bridge_gap_bottom: float  # wider opening below pads
-    bridge_arch_t: float      # bridge spine thickness (Z)
-    clamp_force_n: float      # nominal Nitinol clamping force (N)
+    # Finger-piece torsion-spring nasal clip (Morpheus / Cottet lever mechanism)
+    pad_gap_closed: float     # resting gap between vertical silicone pads when released (mm)
+    pad_gap_open: float       # opened gap when outer thumb/index pinch levers are squeezed (mm)
+    pivot_span: float         # center-to-center distance between left & right vertical hinge pins (mm)
+    bridge_arch_t: float      # rigid central bridge bar thickness (Z)
+    clamp_force_n: float      # nominal helical torsion-spring clamping force per side (N)
     pad_friction_mu: float    # medical silicone on skin (dry/slightly humid conservative mu)
     # Left Brow Pod (battery + nPM1304 + protector + 3 charging pads + steel keeper)
     left_pod_l: float         # along X
@@ -77,13 +80,14 @@ ENVELOPES = {
         cell_key="grp300620",
         overall_width=104.0,
         overall_height=37.5,
-        lens_width=43.0,
+        lens_width=43.5,
         lens_height=33.0,
         lens_thickness=1.6,
-        bridge_gap_top=14.5,
-        bridge_gap_bottom=19.5,
-        bridge_arch_t=3.6,
-        clamp_force_n=0.42,
+        pad_gap_closed=7.6,
+        pad_gap_open=19.0,
+        pivot_span=14.8,
+        bridge_arch_t=3.2,
+        clamp_force_n=0.45,
         pad_friction_mu=0.65,
         left_pod_l=28.0,
         left_pod_w=8.0,
@@ -102,13 +106,14 @@ ENVELOPES = {
         cell_key="grp320622",
         overall_width=104.0,
         overall_height=38.0,
-        lens_width=43.0,
+        lens_width=43.5,
         lens_height=33.0,
         lens_thickness=1.6,
-        bridge_gap_top=14.5,
-        bridge_gap_bottom=19.5,
-        bridge_arch_t=3.6,
-        clamp_force_n=0.46,
+        pad_gap_closed=7.6,
+        pad_gap_open=19.0,
+        pivot_span=14.8,
+        bridge_arch_t=3.2,
+        clamp_force_n=0.48,
         pad_friction_mu=0.65,
         left_pod_l=29.5,
         left_pod_w=8.2,
