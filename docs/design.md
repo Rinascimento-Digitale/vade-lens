@@ -26,9 +26,11 @@ compute (`vade-hub`):
      that hook behind the dorsal nasal crest and drain sweat film (`µ_wet = 0.72`), yielding > **10×**
      dry static safety factor and > **1.7×** retention at **4.5g** sweaty head-whip / jogging shock
      with nothing around the head.
-   - **Detachable armless *Ombraz*-style flat nape cord (for intense running / trail sports):** two
+   - **Detachable armless *Ombraz*-style micro-elastic nape cord (for intense running / trail sports):** two
      flush titanium `NdFeB N52` magnetic micro-anchors (`x = ±50.4 mm`) at the outer rimless lens
-     edges accept a `1.4 g` micro-woven flat nape ribbon stowed inside `vade-hub`'s lid — locking the
+     edges accept a `1.4 g` micro-elasticated woven flat nape ribbon (`3.0 × 0.45 mm` sport nylon-elastane,
+     `420 mm` resting length stretching smoothly to `~550 mm` + low-profile titanium sliding cinch buckle
+     fitting `53–61 cm` heads, stowed as a `0.90 mm` double loop inside `vade-hub`'s lid) — locking the
      eyewear at > **8.5 N** (> **15g** sprint/fall retention) with **zero temples** and zero pressure
      on the ears or temples.
 
